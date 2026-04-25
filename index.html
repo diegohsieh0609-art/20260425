@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>海底世界 - 週間作品展示</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- 側邊欄導航 -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          📊 期中報告 📊
+          <p class="subtitle">作品展示</p>
+        </div>
+        
+        <nav class="week-nav">
+          <button class="week-btn active" data-week="1">第一周</button>
+          <button class="week-btn" data-week="2">第二周</button>
+          <button class="week-btn" data-week="3">第三周</button>
+          <button class="week-btn" data-week="4">第四周</button>
+          <button class="week-btn" data-week="5">第五周</button>
+        </nav>
+      </aside>
+
+      <!-- 主要內容區域 -->
+      <main class="main-content">
+        <div class="content-header">
+          <h1 id="weekTitle">第一周作品</h1>
+        </div>
+        
+        <div class="iframe-container">
+          <iframe id="workFrame" src="week1/index.html" frameborder="0"></iframe>
+        </div>
+      </main>
+    </div>
+
+    <script src="sketch.js"></script>
+  </body>
+</html>

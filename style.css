@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a1e3f 0%, #16457b 50%, #1a5a96 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* 容器佈局 */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1e3f 0%, #16457b 50%, #1a5a96 100%);
+}
+
+/* 側邊欄 */
+.sidebar {
+  width: 200px;
+  background: linear-gradient(180deg, rgba(10, 30, 63, 0.95) 0%, rgba(22, 69, 123, 0.95) 100%);
+  padding: 30px 20px;
+  border-right: 3px solid #00d4ff;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+  position: relative;
+  overflow-y: auto;
+}
+
+.sidebar::before {
+  content: "🐚";
+  position: absolute;
+  font-size: 80px;
+  top: 10px;
+  right: -20px;
+  opacity: 0.1;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #66ff99;
+  margin-top: 8px;
+}
+
+/* 週間導航按鈕 */
+.week-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.week-btn {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1a5a96 0%, #2a7acc 100%);
+  border: 2px solid #00d4ff;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.week-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 212, 255, 0.3);
+  transition: left 0.3s ease;
+}
+
+.week-btn:hover {
+  background: linear-gradient(135deg, #2a7acc 0%, #3a8adc 100%);
+  border-color: #66ff99;
+  transform: translateX(5px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.week-btn.active {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  border-color: #66ff99;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  color: #000;
+  font-weight: bold;
+}
+
+.week-btn.active::before {
+  left: 100%;
+}
+
+/* 主要內容區域 */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.content-header {
+  margin-bottom: 30px;
+}
+
+.content-header h1 {
+  font-size: 36px;
+  color: #00d4ff;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+/* iframe 容器 */
+.iframe-container {
+  background: rgba(26, 90, 150, 0.3);
+  border: 3px solid #00d4ff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), inset 0 0 20px rgba(102, 255, 153, 0.1);
+  height: 600px;
+}
+
+#workFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 3px solid #00d4ff;
+    padding: 20px;
+  }
+
+  .week-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .week-btn {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .content-header h1 {
+    font-size: 24px;
+  }
+
+  .iframe-container {
+    height: 400px;
+  }
+}
+
+/* 動畫效果 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.sidebar-header {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 滾動條樣式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00d4ff;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #66ff99;
+}
+
+canvas {
+  display: block;
+}

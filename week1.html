@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第一周 - 海草搖曳</title>
+  <script src="libraries/p5.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0a1e3f 0%, #16457b 50%, #1a5a96 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    canvas {
+      display: block;
+    }
+    .info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #00d4ff;
+      font-family: Arial;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="info">
+    <p><strong>🌊 第一周：海草搖曳</strong></p>
+    <p>跟隨時間搖動的海草動畫</p>
+  </div>
+
+  <script>
+    function setup() {
+      createCanvas(windowWidth, windowHeight);
+      noStroke();
+    }
+
+    function draw() {
+      // 畫海洋漸層背景
+      background(10, 30, 63);
+      
+      // 上層藍色
+      fill(22, 69, 123, 150);
+      rect(0, 0, width, height * 0.3);
+      
+      // 下層深藍
+      fill(15, 50, 100, 200);
+      rect(0, height * 0.3, width, height * 0.7);
+
+      // 畫海草
+      drawSeaweed(width * 0.2, height * 0.6, 8, 0.2);
+      drawSeaweed(width * 0.5, height * 0.7, 6, 0.3);
+      drawSeaweed(width * 0.8, height * 0.5, 7, 0.1);
+
+      // 畫氣泡
+      drawBubbles();
+
+      // 畫魚
+      drawFish(width * 0.3, height * 0.3);
+      drawFish(width * 0.7, height * 0.4);
+    }
+
+    function drawSeaweed(x, y, segments, offset) {
+      stroke(50, 200, 100);
+      strokeWeight(3);
+      
+      let prevX = x;
+      let prevY = y;
+
+      for (let i = 0; i < segments; i++) {
+        let angle = sin(frameCount * 0.02 + i * 0.5 + offset) * 0.3;
+        let nextX = prevX + sin(angle) * 20;
+        let nextY = prevY + 25;
+
+        line(prevX, prevY, nextX, nextY);
+
+        prevX = nextX;
+        prevY = nextY;
+      }
+      noStroke();
+    }
+
+    function drawBubbles() {
+      fill(100, 200, 255, 100);
+      
+      for (let i = 0; i < 5; i++) {
+        let x = width * 0.2 + sin(frameCount * 0.01 + i) * width * 0.3;
+        let y = height - (frameCount * 1.5 + i * 100) % (height + 50);
+        circle(x, y, 8 + sin(frameCount * 0.02 + i) * 3);
+      }
+    }
+
+    function drawFish(x, y) {
+      push();
+      translate(x, y);
+      
+      // 移動魚
+      let bobbing = sin(frameCount * 0.03) * 10;
+      translate(0, bobbing);
+
+      // 魚身
+      fill(255, 150, 0);
+      ellipse(0, 0, 40, 25);
+
+      // 魚眼
+      fill(255);
+      circle(15, -8, 6);
+      fill(0);
+      circle(15, -8, 3);
+
+      // 魚尾
+      fill(255, 100, 0);
+      triangle(-20, -12, -20, 12, -40 + sin(frameCount * 0.05) * 5, 0);
+
+      pop();
+    }
+
+    function windowResized() {
+      resizeCanvas(windowWidth, windowHeight);
+    }
+  </script>
+</body>
+</html>

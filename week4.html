@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第四周 - 深海探險</title>
+  <script src="libraries/p5.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0a1e3f 0%, #16457b 50%, #1a5a96 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    canvas {
+      display: block;
+    }
+    .info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #00d4ff;
+      font-family: Arial;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="info">
+    <p><strong>🌑 第四周：深海探險</strong></p>
+    <p>黑暗深海的奇異生物</p>
+  </div>
+
+  <script>
+    function setup() {
+      createCanvas(windowWidth, windowHeight);
+      noStroke();
+    }
+
+    function draw() {
+      // 深海背景 - 漸進式變暗
+      background(5, 20, 40);
+      
+      for (let i = 0; i < 5; i++) {
+        let alpha = map(i, 0, 5, 100, 0);
+        fill(10 + i * 5, 30 + i * 5, 60 + i * 5, alpha);
+        rect(0, height * (i / 5), width, height / 5);
+      }
+
+      // 畫光線
+      drawLights();
+
+      // 畫發光的深海生物
+      drawGlowingJelly(width * 0.3, height * 0.4);
+      drawGlowingJelly(width * 0.7, height * 0.6);
+
+      // 畫發光的眼睛
+      drawGlowingEyes();
+
+      // 畫沈船
+      drawWreck(width * 0.5, height * 0.85);
+    }
+
+    function drawLights() {
+      // 頭燈效果
+      fill(255, 255, 150, 50);
+      circle(width * 0.5, height * 0.1, 200);
+      circle(width * 0.2, height * 0.15, 150);
+      circle(width * 0.8, height * 0.2, 180);
+    }
+
+    function drawGlowingJelly(x, y) {
+      push();
+      translate(x, y + sin(frameCount * 0.02) * 10);
+
+      // 水母身體
+      fill(100, 200, 255, 150);
+      arc(0, 0, 60, 60, PI, TWO_PI);
+
+      // 發光效果
+      fill(150, 220, 255, 100);
+      circle(0, -15, 30);
+
+      // 觸手
+      stroke(100, 200, 255, 200);
+      strokeWeight(2);
+      for (let i = 0; i < 5; i++) {
+        let startX = -15 + i * 7;
+        let angle = sin(frameCount * 0.04 + i) * 0.3;
+        let endX = startX + sin(angle) * 10;
+        let endY = 30 + cos(angle) * 20;
+        line(startX, 0, endX, endY);
+      }
+
+      noStroke();
+      pop();
+    }
+
+    function drawGlowingEyes() {
+      // 第一對眼睛
+      push();
+      
+      fill(150, 255, 200, 150);
+      circle(width * 0.1, height * 0.3, 20);
+      circle(width * 0.15, height * 0.3, 20);
+
+      // 發光的瞳孔
+      fill(200, 255, 220);
+      circle(width * 0.1, height * 0.3, 10);
+      circle(width * 0.15, height * 0.3, 10);
+
+      pop();
+
+      // 第二對眼睛
+      push();
+      
+      fill(255, 200, 150, 150);
+      circle(width * 0.85, height * 0.7, 25);
+      circle(width * 0.92, height * 0.68, 25);
+
+      // 發光的瞳孔
+      fill(255, 220, 200);
+      circle(width * 0.85, height * 0.7, 12);
+      circle(width * 0.92, height * 0.68, 12);
+
+      pop();
+    }
+
+    function drawWreck(x, y) {
+      // 沈船骨架
+      fill(100, 80, 60, 150);
+
+      // 船體
+      rect(x - 80, y - 30, 160, 50);
+
+      // 船首
+      triangle(x - 80, y - 30, x - 100, y + 20, x - 80, y + 20);
+
+      // 桅杆
+      stroke(100, 80, 60, 150);
+      strokeWeight(4);
+      line(x, y - 30, x, y - 80);
+      
+      // 繩子
+      line(x - 80, y - 20, x - 60, y - 60);
+      line(x + 80, y - 20, x + 60, y - 60);
+
+      noStroke();
+
+      // 沙土
+      fill(150, 120, 80, 200);
+      ellipse(x, y + 30, 200, 20);
+
+      // 發光的藻類
+      fill(100, 255, 100, 100);
+      for (let i = 0; i < 5; i++) {
+        circle(x - 60 + i * 30, y + 35, 5 + sin(frameCount * 0.05 + i) * 3);
+      }
+    }
+
+    function windowResized() {
+      resizeCanvas(windowWidth, windowHeight);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 防止滾動條 */
+}
+
+canvas {
+  display: block;
+  position: fixed; /* 固定定位 */
+  top: 0;
+  left: 0;
+  z-index: 1; /* 在iframe之上 */
+  pointer-events: none; /* 不阻擋滑鼠事件，讓用戶能與背景網站互動 */
+}
